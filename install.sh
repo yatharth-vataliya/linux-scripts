@@ -110,20 +110,12 @@ function installApache(){
 function installPHP(){
     echo -e "\n${COLOUR_RED}Adding necessary PPA for PHP.${NO_COLOUR}\n";
 
-    if [ $SYSTEMTYPE == "Debian" ];
-    then
-        sudo apt-get update
-        sudo apt-get -y install lsb-release ca-certificates curl
-        sudo curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
-        sudo dpkg -i /tmp/debsuryorg-archive-keyring.deb
-        sudo sh -c 'echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" > /etc/apt/sources.list.d/php.list'
-        sudo apt-get update
-
-    elif [ $SYSTEMTYPE == "Ubuntu" ];
-    then
-        sudo add-apt-repository -y ppa:ondrej/php;
-        sudo apt update;
-    fi;
+    sudo apt-get update
+    sudo apt-get -y install lsb-release ca-certificates curl
+    sudo curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
+    sudo dpkg -i /tmp/debsuryorg-archive-keyring.deb
+    sudo sh -c 'echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" > /etc/apt/sources.list.d/php.list'
+    sudo apt-get update
 
     read -p "Please give specific version of PHP. For example 7.4 or 8.2 :- " phpVersion;
     echo -e "\n${COLOUR_GREEN}Installing php version php$phpVersion${NO_COLOUR}\n";
